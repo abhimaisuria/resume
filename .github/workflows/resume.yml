@@ -1,0 +1,136 @@
+name: Resume CI/CD
+
+# CI   : every push and pull request lints and builds the PDF.
+# CD   : pushes to main deploy the PDF to GitHub Pages.
+# Release: pushing a tag like v1.0.0 publishes a GitHub Release with the PDF.
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  TEX_FILE: resume.tex
+  PDF_FILE: resume.pdf
+  MAX_PAGES: 1
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Lint LaTeX
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ChkTeX
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq chktex
+
+      # ChkTeX exit codes: 0 clean, 2 warnings, 3 errors, 1 crash.
+      # Warnings are reported as annotations; errors fail the build.
+      - name: Run ChkTeX
+        run: |
+          set +e
+          chktex -q -n1 -n8 -n24 -f '::warning file=%f,line=%l,col=%c::ChkTeX %n: %m\n' "$TEX_FILE"
+          code=$?
+          set -e
+          if [ "$code" -eq 1 ] || [ "$code" -eq 3 ]; then
+            echo "::error::ChkTeX reported errors (exit $code)"
+            exit 1
+          fi
+
+  build:
+    name: Build PDF
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile with latexmk
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: ${{ env.TEX_FILE }}
+
+      - name: Check page count
+        run: |
+          sudo apt-get install -y -qq poppler-utils
+          pages=$(pdfinfo "$PDF_FILE" | awk '/^Pages:/ {print $2}')
+          echo "Resume has $pages page(s)"
+          if [ "$pages" -gt "$MAX_PAGES" ]; then
+            echo "::error::Resume is $pages pages; limit is $MAX_PAGES"
+            exit 1
+          fi
+
+      - name: Check text is extractable (ATS-friendly)
+        run: |
+          words=$(pdftotext "$PDF_FILE" - | wc -w)
+          echo "Extracted $words words"
+          if [ "$words" -lt 50 ]; then
+            echo "::error::PDF text could not be extracted; ATS parsers may fail"
+            exit 1
+          fi
+
+      - name: Upload PDF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-pdf
+          path: ${{ env.PDF_FILE }}
+          retention-days: 30
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: resume-pdf
+          path: site
+
+      - name: Assemble site
+        run: |
+          cp site-src/index.html site/index.html
+          sed -i "s/__BUILD_SHA__/${GITHUB_SHA::7}/; s/__BUILD_DATE__/$(date -u +%Y-%m-%d)/" site/index.html
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  release:
+    name: Publish GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: resume-pdf
+
+      - name: Create release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.PDF_FILE }}
+          generate_release_notes: true

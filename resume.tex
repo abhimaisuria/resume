@@ -1,0 +1,110 @@
+%-------------------------------------------------------------------------------
+% Resume source. Edit this file, push, and the GitHub Actions pipeline
+% lints it, builds resume.pdf, and deploys it to GitHub Pages.
+% Everything below marked PLACEHOLDER is dummy content to replace.
+%-------------------------------------------------------------------------------
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\usepackage[usenames,dvipsnames]{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1 % makes the PDF text machine-readable for ATS parsers
+
+\hypersetup{
+  pdftitle={Resume},
+  pdfauthor={Your Name},
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=2pt, itemsep=1pt, parsep=0pt}
+
+\titleformat{\section}{\large\bfseries\scshape\raggedright}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+
+% \entry{Title}{Dates}{Organization}{Location}
+\newcommand{\entry}[4]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} & #2 \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabularx}\vspace{-2pt}%
+}
+
+% \project{Name}{Tech stack}{Link}
+\newcommand{\project}[3]{%
+  \begin{tabularx}{\linewidth}{@{}X r@{}}
+    \textbf{#1} $|$ \textit{#2} & \href{#3}{\small #3} \\
+  \end{tabularx}\vspace{-2pt}%
+}
+
+\begin{document}
+
+%----------------------------- HEADER (PLACEHOLDER) ---------------------------
+\begin{center}
+  {\Huge\bfseries Your Name} \\[4pt]
+  \small
+  Boston, MA $\cdot$
+  \href{mailto:you@example.com}{you@example.com} $\cdot$
+  (555) 555-5555 $\cdot$
+  \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle} $\cdot$
+  \href{https://github.com/your-handle}{github.com/your-handle}
+\end{center}
+
+%----------------------------- EDUCATION (PLACEHOLDER) ------------------------
+\section{Education}
+\entry{Master of Science in Computer Science}{Sep 2025 -- May 2027}
+      {University Name}{Boston, MA}
+\begin{itemize}
+  \item Relevant coursework: Database Management Systems, Cloud Computing,
+        Algorithms, Distributed Systems
+\end{itemize}
+
+\entry{Bachelor of Engineering in Computer Engineering}{Aug 2020 -- May 2024}
+      {University Name}{City, Country}
+
+%----------------------------- SKILLS (PLACEHOLDER) ---------------------------
+\section{Technical Skills}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+  \textbf{Languages:}  & Python, Java, SQL, JavaScript, Bash \\
+  \textbf{Cloud/DevOps:} & AWS, Docker, Kubernetes, GitHub Actions, Terraform \\
+  \textbf{Databases:}  & PostgreSQL, MySQL, MongoDB, Redis \\
+  \textbf{Tools:}      & Git, Linux, LaTeX, Jira \\
+\end{tabularx}
+
+%----------------------------- EXPERIENCE (PLACEHOLDER) -----------------------
+\section{Experience}
+\entry{Software Engineer Intern}{May 2024 -- Aug 2024}
+      {Company Name}{City, State}
+\begin{itemize}
+  \item Built a REST API in Python serving 10k+ daily requests, cutting
+        p95 latency by 35\% through query optimization and caching.
+  \item Automated build, test and deploy with a CI/CD pipeline, reducing
+        release time from 2 hours to 15 minutes.
+  \item Wrote unit and integration tests, raising coverage from 48\% to 85\%.
+\end{itemize}
+
+%----------------------------- PROJECTS (PLACEHOLDER) -------------------------
+\section{Projects}
+\project{Resume CI/CD Pipeline}{LaTeX, GitHub Actions, GitHub Pages}
+        {https://github.com/your-handle/resume}
+\begin{itemize}
+  \item Treated a resume as code: every push is linted, compiled to PDF,
+        checked for page count, and deployed to GitHub Pages automatically.
+  \item Tagged versions publish a GitHub Release with the PDF attached.
+\end{itemize}
+
+\project{Database Application}{Python, PostgreSQL, Flask}
+        {https://github.com/your-handle/db-app}
+\begin{itemize}
+  \item Designed a normalized schema (3NF) and REST endpoints for an
+        application-management system.
+\end{itemize}
+
+\end{document}

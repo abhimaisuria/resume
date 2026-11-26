@@ -1,0 +1,10 @@
+# LaTeX build output (the pipeline builds the PDF)
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+resume.pdf
+site/

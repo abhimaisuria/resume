@@ -1,10 +1,10 @@
 # Resume as Code
 
-![Resume CI/CD](https://github.com/<your-username>/resume/actions/workflows/resume.yml/badge.svg)
+![Resume CI/CD](https://github.com/abhimaisuria/resume/actions/workflows/resume.yml/badge.svg)
 
 My resume is written in LaTeX and built, tested and deployed by a GitHub Actions pipeline.
 
-**Live:** `https://<your-username>.github.io/resume/` · **PDF:** `https://<your-username>.github.io/resume/resume.pdf`
+**Live:** `https://abhimaisuria.github.io/resume/` · **PDF:** `https://abhimaisuria.github.io/resume/resume.pdf`
 
 ## Pipeline
 
@@ -34,7 +34,7 @@ push / PR ──► Lint (ChkTeX) ──► Build (latexmk) ──► Checks ─
 1. Create an empty public repo on GitHub named `resume`.
 2. Push this folder:
    ```
-   git remote add origin https://github.com/<your-username>/resume.git
+   git remote add origin https://github.com/abhimaisuria/resume.git
    git push -u origin main
    ```
 3. In the repo: **Settings → Pages → Build and deployment → Source: GitHub Actions**.

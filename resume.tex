@@ -1,11 +1,11 @@
 %-------------------------------------------------------------------------------
 % Resume source. Edit this file, push, and the GitHub Actions pipeline
 % lints it, builds resume.pdf, and deploys it to GitHub Pages.
-% Everything below marked PLACEHOLDER is dummy content to replace.
+% Lines containing [FILL IN] still need your real details.
 %-------------------------------------------------------------------------------
 \documentclass[letterpaper,11pt]{article}
 
-\usepackage[margin=0.6in]{geometry}
+\usepackage[margin=0.55in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -13,98 +13,125 @@
 \usepackage{titlesec}
 \usepackage{tabularx}
 \usepackage[hidelinks]{hyperref}
-\usepackage[usenames,dvipsnames]{xcolor}
 \input{glyphtounicode}
 \pdfgentounicode=1 % makes the PDF text machine-readable for ATS parsers
 
 \hypersetup{
-  pdftitle={Resume},
-  pdfauthor={Your Name},
+  pdftitle={Abhikumar Maisuria - Resume},
+  pdfauthor={Abhikumar Rakeshkumar Maisuria},
 }
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em, topsep=2pt, itemsep=1pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=1pt, itemsep=0pt, parsep=0pt}
 
 \titleformat{\section}{\large\bfseries\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
 
 % \entry{Title}{Dates}{Organization}{Location}
 \newcommand{\entry}[4]{%
   \begin{tabularx}{\linewidth}{@{}X r@{}}
-    \textbf{#1} & #2 \\
-    \textit{#3} & \textit{#4} \\
-  \end{tabularx}\vspace{-2pt}%
+    \textbf{#1} & \textbf{#2} \\
+    #3 & \textit{#4} \\
+  \end{tabularx}\vspace{-3pt}%
 }
 
-% \project{Name}{Tech stack}{Link}
+% \project{Name}{Tech stack}{Year}
 \newcommand{\project}[3]{%
   \begin{tabularx}{\linewidth}{@{}X r@{}}
-    \textbf{#1} $|$ \textit{#2} & \href{#3}{\small #3} \\
-  \end{tabularx}\vspace{-2pt}%
+    \textbf{#1} $|$ \textit{#2} & \textbf{#3} \\
+  \end{tabularx}\vspace{-3pt}%
 }
 
 \begin{document}
 
-%----------------------------- HEADER (PLACEHOLDER) ---------------------------
+%----------------------------- HEADER -----------------------------------------
 \begin{center}
-  {\Huge\bfseries Your Name} \\[4pt]
+  {\LARGE\bfseries Abhikumar Rakeshkumar Maisuria} \\[3pt]
   \small
-  Boston, MA $\cdot$
-  \href{mailto:you@example.com}{you@example.com} $\cdot$
-  (555) 555-5555 $\cdot$
-  \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle} $\cdot$
-  \href{https://github.com/your-handle}{github.com/your-handle}
+  Toronto, ON $|$
+  % Phone is left out because this file goes into a PUBLIC GitHub repo.
+  % To add it back, uncomment the next line:
+  % +1 (437) 971 0102 $|$
+  \href{mailto:abhi.maisuria01@gmail.com}{abhi.maisuria01@gmail.com} $|$
+  \href{https://linkedin.com/in/abhi-maisuria-5a9367434}{linkedin.com/in/abhi-maisuria-5a9367434} $|$
+  \href{https://github.com/[FILL-IN-USERNAME]}{github.com/[FILL-IN-USERNAME]}
 \end{center}
 
-%----------------------------- EDUCATION (PLACEHOLDER) ------------------------
+%----------------------------- EDUCATION --------------------------------------
 \section{Education}
-\entry{Master of Science in Computer Science}{Sep 2025 -- May 2027}
-      {University Name}{Boston, MA}
-\begin{itemize}
-  \item Relevant coursework: Database Management Systems, Cloud Computing,
-        Algorithms, Distributed Systems
-\end{itemize}
+\entry{Northeastern University}{Expected 2028}
+      {Master of Science in Informatics, Concentration: Cloud Computing}{Toronto, ON}
 
-\entry{Bachelor of Engineering in Computer Engineering}{Aug 2020 -- May 2024}
-      {University Name}{City, Country}
+\entry{Veer Narmad South Gujarat University (VNSGU)}{2025}
+      {Bachelor of Computer Applications, CGPA: 7.17/10}{Surat, India}
 
-%----------------------------- SKILLS (PLACEHOLDER) ---------------------------
+%----------------------------- SKILLS -----------------------------------------
 \section{Technical Skills}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-  \textbf{Languages:}  & Python, Java, SQL, JavaScript, Bash \\
-  \textbf{Cloud/DevOps:} & AWS, Docker, Kubernetes, GitHub Actions, Terraform \\
-  \textbf{Databases:}  & PostgreSQL, MySQL, MongoDB, Redis \\
-  \textbf{Tools:}      & Git, Linux, LaTeX, Jira \\
+  \textbf{Cloud \& DevOps:} & Cloud Computing Fundamentals (IaaS, PaaS, SaaS), AWS [FILL IN: services you have actually used],
+                              CI/CD, GitHub Actions, GitHub Pages \\
+  \textbf{Programming \& Web:} & Python, PHP, SQL, HTML, CSS, Bootstrap, LaTeX \\
+  \textbf{Databases:} & MySQL \\
+  \textbf{WordPress:} & Theme \& Plugin Customization, Custom Post Types, Taxonomies, Hooks, REST API, ACF \\
+  \textbf{Tools:} & Git, GitHub, Draw.io, Canva, Microsoft Excel, PowerPoint, Word \\
 \end{tabularx}
 
-%----------------------------- EXPERIENCE (PLACEHOLDER) -----------------------
+%----------------------------- LEADERSHIP -------------------------------------
+\section{Leadership}
+\entry{Student Builder Group Leader}{[FILL IN: Month Year] -- Present}
+      {AWS Student Builder Group, Northeastern University}{Toronto, ON}
+\begin{itemize}
+  \item Selected to lead the AWS Student Builder Group, [FILL IN: e.g.\ organizing hands-on cloud workshops and build sessions for students].
+  \item [FILL IN: one concrete outcome, e.g.\ number of members, events held, or projects the group built].
+\end{itemize}
+
+%----------------------------- EXPERIENCE -------------------------------------
 \section{Experience}
-\entry{Software Engineer Intern}{May 2024 -- Aug 2024}
-      {Company Name}{City, State}
+\entry{PHP \& WordPress Website Designer}{Sep 2025 -- Aug 2026}
+      {Metanoia Solution -- IT Solutions}{Surat, India}
 \begin{itemize}
-  \item Built a REST API in Python serving 10k+ daily requests, cutting
-        p95 latency by 35\% through query optimization and caching.
-  \item Automated build, test and deploy with a CI/CD pipeline, reducing
-        release time from 2 hours to 15 minutes.
-  \item Wrote unit and integration tests, raising coverage from 48\% to 85\%.
+  \item Developed and maintained WordPress websites and PHP web applications, customizing themes,
+        plugins and functionality to client requirements.
+  \item Troubleshot production issues, fixed bugs and managed MySQL databases, content updates and
+        ongoing maintenance using PHP, HTML, CSS and Bootstrap.
 \end{itemize}
 
-%----------------------------- PROJECTS (PLACEHOLDER) -------------------------
+\entry{Trainee -- PHP \& WordPress Website Designer}{Jun 2025 -- Aug 2025}
+      {Metanoia Solution -- IT Solutions}{Surat, India}
+\begin{itemize}
+  \item Supported website development, customization, updates and troubleshooting using WordPress,
+        PHP, HTML and CSS.
+\end{itemize}
+
+%----------------------------- PROJECTS ---------------------------------------
 \section{Projects}
-\project{Resume CI/CD Pipeline}{LaTeX, GitHub Actions, GitHub Pages}
-        {https://github.com/your-handle/resume}
+\project{Resume-as-Code CI/CD Pipeline}{GitHub Actions, LaTeX, GitHub Pages}{2026}
 \begin{itemize}
-  \item Treated a resume as code: every push is linted, compiled to PDF,
-        checked for page count, and deployed to GitHub Pages automatically.
-  \item Tagged versions publish a GitHub Release with the PDF attached.
+  \item Built an end-to-end CI/CD pipeline that lints, compiles and deploys this resume to GitHub Pages
+        on every push, with versioned GitHub Releases created from Git tags.
+  \item Added automated quality gates that fail the build on LaTeX errors, on exceeding one page, or if
+        the PDF text is not machine-readable by applicant tracking systems (ATS).
 \end{itemize}
 
-\project{Database Application}{Python, PostgreSQL, Flask}
-        {https://github.com/your-handle/db-app}
+\project{[FILL IN: Cloud Architecture Project Name]}{AWS, [FILL IN: services]}{2026}
 \begin{itemize}
-  \item Designed a normalized schema (3NF) and REST endpoints for an
-        application-management system.
+  \item [FILL IN: what the system does and which AWS services it uses, e.g.\ ``Designed a highly available
+        web architecture on AWS using VPC, EC2 Auto Scaling, an Application Load Balancer and RDS''].
+  \item [FILL IN: one design decision you can explain, e.g.\ multi-AZ for availability, private subnets for security].
+\end{itemize}
+
+\project{Maple Mart -- E-commerce Prototype}{[FILL IN: tools, e.g.\ Figma]}{2026}
+\begin{itemize}
+  \item Designed a prototype for Maple Mart, [FILL IN: what it is, e.g.\ an online grocery store], as part
+        of the Informatics program at Northeastern University.
+  \item [FILL IN: key features or user flows, e.g.\ product search, cart and checkout].
+\end{itemize}
+
+\project{Hospital Management System}{PHP, MySQL, HTML, CSS}{2025}
+\begin{itemize}
+  \item Developed a web-based system to manage patient, doctor, appointment, treatment and billing
+        records with a relational MySQL database.
 \end{itemize}
 
 \end{document}

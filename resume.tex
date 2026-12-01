@@ -4,7 +4,7 @@
 %-------------------------------------------------------------------------------
 \documentclass[letterpaper,11pt]{article}
 
-\usepackage[margin=0.55in]{geometry}
+\usepackage[margin=0.5in]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern}
@@ -68,12 +68,12 @@
 %----------------------------- SKILLS -----------------------------------------
 \section{Technical Skills}
 \begin{tabularx}{\linewidth}{@{}l X@{}}
-  \textbf{Cloud \& DevOps:} & Cloud Computing Fundamentals (IaaS, PaaS, SaaS), AWS (VPC, EC2, Auto Scaling, ELB, RDS, ElastiCache, S3, CloudFront, Route 53, WAF, IAM, CloudWatch, SNS),
-                              CI/CD, GitHub Actions, GitHub Pages \\
+  \textbf{Cloud:} & AWS (VPC, EC2, Auto Scaling, ELB, RDS, ElastiCache, S3, CloudFront, Route 53, WAF, IAM, CloudWatch, SNS), IaaS/PaaS/SaaS \
+  \textbf{DevOps:} & CI/CD, GitHub Actions, GitHub Pages, Git \\
   \textbf{Programming \& Web:} & Python, PHP, SQL, HTML, CSS, Bootstrap, LaTeX \\
   \textbf{Databases:} & MySQL \\
-  \textbf{WordPress:} & Theme \& Plugin Customization, Custom Post Types, Taxonomies, Hooks, REST API, ACF \\
-  \textbf{Tools:} & Git, GitHub, Draw.io, Canva, Microsoft Excel, PowerPoint, Word \\
+  \textbf{WordPress:} & Themes, Plugins, Custom Post Types, Taxonomies, Hooks, REST API, ACF \\
+  \textbf{Tools:} & GitHub, Draw.io, Canva, Microsoft Excel, PowerPoint, Word \\
 \end{tabularx}
 
 %----------------------------- LEADERSHIP -------------------------------------
@@ -81,10 +81,8 @@
 \entry{Student Builder Group Leader}{Dec 2026 -- Present}
       {AWS Student Builder Group, Northeastern University}{Toronto, ON}
 \begin{itemize}
-  \item Selected for the AWS Student Builder Group Leader program (Dec 2026 -- Dec 2027), a student-led role building
-        the campus cloud community.
-  \item Responsible for growing group membership, organizing hands-on cloud events and workshops, and developing
-        the next generation of student leaders.
+  \item Selected to lead the campus AWS Student Builder Group (student-led, Dec 2026 -- Dec 2027): growing membership,
+        organizing hands-on cloud events and workshops, and developing student leaders.
 \end{itemize}
 
 \entry{Participant, Catalyst 2026 Innovation Sprint}{Oct 2026}
@@ -95,20 +93,13 @@
 
 %----------------------------- EXPERIENCE -------------------------------------
 \section{Experience}
-\entry{PHP \& WordPress Website Designer}{Sep 2025 -- Aug 2026}
-      {Metanoia Solution -- IT Solutions}{Surat, India}
+\entry{PHP \& WordPress Website Designer}{Jun 2025 -- Aug 2026}
+      {Metanoia Solution -- IT Solutions (Trainee Jun -- Aug 2025, promoted Sep 2025)}{Surat, India}
 \begin{itemize}
   \item Developed and maintained WordPress websites and PHP web applications, customizing themes,
         plugins and functionality to client requirements.
   \item Troubleshot production issues, fixed bugs and managed MySQL databases, content updates and
         ongoing maintenance using PHP, HTML, CSS and Bootstrap.
-\end{itemize}
-
-\entry{Trainee -- PHP \& WordPress Website Designer}{Jun 2025 -- Aug 2025}
-      {Metanoia Solution -- IT Solutions}{Surat, India}
-\begin{itemize}
-  \item Supported website development, customization, updates and troubleshooting using WordPress,
-        PHP, HTML and CSS.
 \end{itemize}
 
 %----------------------------- PROJECTS ---------------------------------------
@@ -123,25 +114,24 @@
 
 \project{Production-Ready Web Application Architecture on AWS}{AWS Reference Design}{2026}
 \begin{itemize}
-  \item Designed a highly available three-tier AWS architecture across two Availability Zones: CloudFront, WAF
-        and Route 53 at the edge, an Application Load Balancer in public subnets, and EC2 Auto Scaling in private subnets.
-  \item Kept the data tier private with RDS Multi-AZ (automatic failover) and ElastiCache Redis, used NAT gateways
-        for outbound-only access, and IAM roles instead of stored keys; published it as a LinkedIn cheat sheet.
+  \item Designed a highly available three-tier architecture across two Availability Zones: CloudFront, WAF and
+        Route 53 at the edge, a public Application Load Balancer, and EC2 Auto Scaling in private subnets.
+  \item Kept data private with RDS Multi-AZ and ElastiCache, NAT for outbound-only access and IAM roles instead of keys;
+        published as a LinkedIn cheat sheet.
 \end{itemize}
 
-\project{MapleMart -- Smart Inventory \& Demand Management}{AWS, Amazon RDS, HTML, CSS, JavaScript}{2026}
+\project{MapleMart -- Smart Inventory \& Demand Management}{AWS, RDS, JavaScript}{2026}
 \begin{itemize}
-  \item Course project (ITC 6105) for a cloud-based retail system on AWS that links point-of-sale transactions to
-        live inventory, analytics and demand forecasting.
-  \item Designed the confirm-before-deduct inventory workflow and the relational data model (orders, order items,
-        inventory transactions) so every sale and stock change is traceable.
+  \item Course project (ITC 6105): a cloud-based retail system on AWS linking point-of-sale sales to live inventory
+        and demand forecasting.
+  \item Designed the confirm-before-deduct inventory workflow and the relational data model so every sale and stock
+        change is traceable.
   \item Built an interactive web prototype with checkout, live inventory, low-stock alerts and demand forecasts.
 \end{itemize}
 
 \project{Hospital Management System}{PHP, MySQL, HTML, CSS}{2025}
 \begin{itemize}
-  \item Developed a web-based system to manage patient, doctor, appointment, treatment and billing
-        records with a relational MySQL database.
+  \item Built a web system managing patients, doctors, appointments, treatments and billing in MySQL.
 \end{itemize}
 
 \end{document}

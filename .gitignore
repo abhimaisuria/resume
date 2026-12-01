@@ -8,3 +8,6 @@
 *.toc
 resume.pdf
 site/
+
+# Separate project with its own Git repo
+aws-web-app/

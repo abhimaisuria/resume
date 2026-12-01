@@ -42,6 +42,10 @@ jobs:
             exit 1
           fi
 
+      # Custom rule: the same section, job or project must not appear twice.
+      - name: Check for duplicate sections
+        run: bash scripts/check_duplicates.sh "$TEX_FILE"
+
   build:
     name: Build PDF
     runs-on: ubuntu-latest

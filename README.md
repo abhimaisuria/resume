@@ -9,7 +9,7 @@ My resume is written in LaTeX and built, tested and deployed by a GitHub Actions
 ## Pipeline
 
 ```
-push / PR ──► Lint (ChkTeX) ──► Build (latexmk) ──► Checks ──► Artifact
+push / PR ──► Lint (ChkTeX + no duplicate sections) ──► Build (latexmk) ──► Checks ──► Artifact
                                                      │  • 1 page max
                                                      │  • text extractable (ATS)
                                                      ▼
@@ -28,6 +28,7 @@ push / PR ──► Lint (ChkTeX) ──► Build (latexmk) ──► Checks ─
 - `resume.tex` – resume source
 - `.github/workflows/resume.yml` – the pipeline
 - `site-src/index.html` – landing page that embeds the PDF
+- `scripts/check_duplicates.sh` – custom quality gate: fails if a section, job or project appears twice
 
 ## One-time setup
 

@@ -11,3 +11,6 @@ site/
 
 # Separate project with its own Git repo
 aws-web-app/
+k8s-autoscaling-app/
+coop-application-assistant/
+fanmap/

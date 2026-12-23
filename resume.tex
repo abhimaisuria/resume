@@ -2,7 +2,7 @@
 % Resume source. Edit this file, push, and the GitHub Actions pipeline
 % lints it, builds resume.pdf, and deploys it to GitHub Pages.
 %-------------------------------------------------------------------------------
-\documentclass[letterpaper,11pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
 \usepackage[margin=0.5in]{geometry}
 \usepackage[T1]{fontenc}
@@ -16,30 +16,33 @@
 \pdfgentounicode=1 % makes the PDF text machine-readable for ATS parsers
 
 \hypersetup{
-  pdftitle={Abhikumar Maisuria - Resume},
+  pdftitle={Abhikumar Maisuria Resume},
   pdfauthor={Abhikumar Rakeshkumar Maisuria},
 }
 
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em, topsep=1pt, itemsep=0pt, parsep=0pt}
+\setlist[itemize]{leftmargin=1.2em, topsep=1pt, itemsep=1pt, parsep=0pt}
 
 \titleformat{\section}{\large\bfseries\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
 % \entry{Title}{Dates}{Organization}{Location}
 \newcommand{\entry}[4]{%
   \begin{tabularx}{\linewidth}{@{}X r@{}}
     \textbf{#1} & \textbf{#2} \\
     #3 & \textit{#4} \\
-  \end{tabularx}\vspace{-3pt}%
+  \end{tabularx}\vspace{1pt}%
 }
+
+% Space between two entries in the same section
+\newcommand{\entrygap}{\vspace{5pt}}
 
 % \project{Name}{Tech stack}{Year}
 \newcommand{\project}[3]{%
   \begin{tabularx}{\linewidth}{@{}X r@{}}
     \textbf{#1} $|$ \textit{#2} & \textbf{#3} \\
-  \end{tabularx}\vspace{-3pt}%
+  \end{tabularx}\vspace{1pt}%
 }
 
 \begin{document}
@@ -59,79 +62,85 @@
 
 %----------------------------- EDUCATION --------------------------------------
 \section{Education}
-\entry{Northeastern University}{Expected 2028}
-      {Master of Science in Informatics, Concentration: Cloud Computing}{Toronto, ON}
+\entry{Northeastern University}{Sep 2026 - Sep 2028 (Expected)}
+      {Master of Professional Studies in Informatics (Co-op), Cloud Computing}{Toronto, ON}
+\begin{itemize}
+  \item \textbf{Relevant Coursework:} Cloud Computing, Database Applications \& Management, Foundations of Informatics
+\end{itemize}
+\entrygap
 
 \entry{Veer Narmad South Gujarat University (VNSGU)}{2025}
-      {Bachelor of Computer Applications, CGPA: 7.17/10}{Surat, India}
+      {Bachelor of Computer Applications}{Surat, India}
 
 %----------------------------- SKILLS -----------------------------------------
 \section{Technical Skills}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-  \textbf{Cloud:} & AWS (VPC, EC2, Auto Scaling, ELB, RDS, ElastiCache, S3, CloudFront, Route 53, WAF, IAM, CloudWatch, SNS), IaaS/PaaS/SaaS \\
-  \textbf{DevOps:} & CI/CD, GitHub Actions, GitHub Pages, Git \\
-  \textbf{Programming \& Web:} & Python, PHP, SQL, HTML, CSS, Bootstrap, LaTeX \\
-  \textbf{Databases:} & MySQL \\
-  \textbf{WordPress:} & Themes, Plugins, Custom Post Types, Taxonomies, Hooks, REST API, ACF \\
-  \textbf{Tools:} & GitHub, Draw.io, Canva, Microsoft Excel, PowerPoint, Word \\
-\end{tabularx}
-
-%----------------------------- LEADERSHIP -------------------------------------
-\section{Leadership \& Activities}
-\entry{Student Builder Group Leader}{Dec 2026 -- Present}
-      {AWS Student Builder Group, Northeastern University}{Toronto, ON}
 \begin{itemize}
-  \item Selected to lead the campus AWS Student Builder Group (student-led, Dec 2026 -- Dec 2027): growing membership,
-        organizing hands-on cloud events and workshops, and developing student leaders.
-\end{itemize}
-
-\entry{Participant, Catalyst 2026 Innovation Sprint}{Oct 2026}
-      {Speer Technologies Inc.}{}
-\begin{itemize}
-  \item Collaborated in a three-day innovation sprint to develop solutions to real-world challenges.
+  \item \textbf{Languages \& Frameworks:} Python (Flask, pytest), JavaScript, Java, SQL, Node.js, React.js, LaTeX
+  \item \textbf{AI Tools:} Claude Code (agents, MCP servers), GitHub Copilot, ChatGPT, Gemini, prompt engineering
+  \item \textbf{Cloud:} Compute, VPC networking, load balancing, autoscaling, managed databases, CDN, IAM, monitoring (AWS)
+  \item \textbf{Containers \& DevOps:} Docker, Kubernetes (HPA, probes), kubectl, CI/CD, GitHub Actions, Git, Linux
+  \item \textbf{Databases:} MySQL, PostgreSQL (Supabase), relational data modeling, row-level security
 \end{itemize}
 
 %----------------------------- EXPERIENCE -------------------------------------
 \section{Experience}
-\entry{PHP \& WordPress Website Designer}{Jun 2025 -- Aug 2026}
-      {Metanoia Solution -- IT Solutions (Trainee Jun -- Aug 2025, promoted Sep 2025)}{Surat, India}
+\entry{Website Developer}{Jun 2025 - Aug 2026}
+      {Metanoia Solution, IT Solutions (Trainee Jun - Aug 2025, promoted Sep 2025)}{Surat, India}
 \begin{itemize}
-  \item Developed and maintained WordPress websites and PHP web applications, customizing themes,
-        plugins and functionality to client requirements.
-  \item Troubleshot production issues, fixed bugs and managed MySQL databases, content updates and
-        ongoing maintenance using PHP, HTML, CSS and Bootstrap.
+  \item Developed responsive web applications for \textbf{US-based clients} and tracked delivery with the team in Asana
+  \item Turned client requirements into solution designs, architecture and technical specs with GitHub Copilot
+  \item Used Copilot across the SDLC to write code and test cases and to review PRs, cutting delivery time by \textbf{35\%}
+  \item Built server-side features and responsive UI, and handled MySQL backups, migrations and live site fixes
+\end{itemize}
+\entrygap
+
+\entry{Volunteer Backend Developer}{Apr 2025 - Aug 2025}
+      {Yogi Divine Society Canada, community project}{Toronto, ON}
+\begin{itemize}
+  \item Built Node.js REST APIs for registration, events and push alerts serving \textbf{3,000+ MAU}
+  \item Built a QR check-in system with real-time validation for \textbf{750+ attendees} per event
 \end{itemize}
 
 %----------------------------- PROJECTS ---------------------------------------
-\section{Projects}
-\project{Resume-as-Code CI/CD Pipeline}{GitHub Actions, LaTeX, GitHub Pages}{2026}
+\section{Hackathons \& Projects}
+\project{\href{https://github.com/abhimaisuria/k8s-autoscaling-app}{Kubernetes Autoscaling Web App}}{Python, Docker, Kubernetes}{2026}
 \begin{itemize}
-  \item Built an end-to-end CI/CD pipeline that lints, compiles and deploys this resume to GitHub Pages
-        on every push, with versioned GitHub Releases created from Git tags.
-  \item Added automated quality gates that fail the build on LaTeX errors, on exceeding one page, or if
-        the PDF text is not machine-readable by applicant tracking systems (ATS).
+  \item Containerized a Python (Flask) API with Docker (non-root user, gunicorn) and deployed it to a local Kubernetes
+        cluster with liveness and readiness probes, resource limits and a LoadBalancer Service.
+  \item Set up a Horizontal Pod Autoscaler with metrics-server. Under load the app grew from 2 to 10 pods and dropped
+        back to 2 when idle, and a deleted pod came back on its own with no downtime. Tested with 11 pytest tests.
+\end{itemize}
+\entrygap
+
+\project{\href{https://github.com/abhimaisuria/resume}{Resume-as-Code CI/CD Pipeline}}{GitHub Actions, LaTeX, GitHub Pages}{2026}
+\begin{itemize}
+  \item Built a CI/CD pipeline that lints, compiles and deploys this resume to GitHub Pages, with releases from Git tags.
+  \item Added checks that fail the build on LaTeX errors, duplicate sections, a second page or text ATS cannot read.
+\end{itemize}
+\entrygap
+
+\project{Web Application Architecture on AWS}{AWS Reference Design}{2026}
+\begin{itemize}
+  \item Designed a three-tier setup across two Availability Zones with CloudFront, WAF, Route 53, an ALB, EC2 Auto Scaling,
+        RDS Multi-AZ and ElastiCache in private subnets, and IAM roles instead of keys. Shared as a LinkedIn cheat sheet.
+\end{itemize}
+\entrygap
+
+\project{\href{https://github.com/abhimaisuria/fanmap}{FanMap: Concert Companion Web App}}{React, TypeScript, Supabase, Docker}{2026}
+\begin{itemize}
+  \item Built the prototype with a team at the Catalyst 2026 Innovation Sprint (Speer Technologies) using Lovable, with
+        map-based concert discovery, a check-in passport, friend QR codes and opt-in live location sharing.
+  \item After the event, moved the backend from Lovable Cloud to self-hosted Supabase in Docker and rebuilt Postgres
+        from SQL migrations, including row-level security, a storage bucket and demo data.
 \end{itemize}
 
-\project{Production-Ready Web Application Architecture on AWS}{AWS Reference Design}{2026}
+%----------------------------- LEADERSHIP -------------------------------------
+\section{Leadership \& Activities}
+\entry{Student Builder Group Leader}{Dec 2026 - Present}
+      {AWS Student Builder Group, Northeastern University}{Toronto, ON}
 \begin{itemize}
-  \item Designed a highly available three-tier architecture across two Availability Zones: CloudFront, WAF and
-        Route 53 at the edge, a public Application Load Balancer, and EC2 Auto Scaling in private subnets.
-  \item Kept data private with RDS Multi-AZ and ElastiCache, NAT for outbound-only access and IAM roles instead of keys;
-        published as a LinkedIn cheat sheet.
-\end{itemize}
-
-\project{MapleMart -- Smart Inventory \& Demand Management}{AWS, RDS, JavaScript}{2026}
-\begin{itemize}
-  \item Course project (ITC 6105): a cloud-based retail system on AWS linking point-of-sale sales to live inventory
-        and demand forecasting.
-  \item Designed the confirm-before-deduct inventory workflow and the relational data model so every sale and stock
-        change is traceable.
-  \item Built an interactive web prototype with checkout, live inventory, low-stock alerts and demand forecasts.
-\end{itemize}
-
-\project{Hospital Management System}{PHP, MySQL, HTML, CSS}{2025}
-\begin{itemize}
-  \item Built a web system managing patients, doctors, appointments, treatments and billing in MySQL.
+  \item Selected as Group Leader for Dec 2026 - Dec 2027 to lead the student-run group, grow membership, run hands-on
+        cloud workshops and events, and mentor members.
 \end{itemize}
 
 \end{document}
